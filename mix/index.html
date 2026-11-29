@@ -95,9 +95,29 @@ const NAMES = {
 };
 const pretty = k => NAMES[k] || (k.charAt(0).toUpperCase() + k.slice(1)).replace(/_/g, " ");
 
+// Kısa link kodları — uygulamadaki MixShare.codeTable ile AYNI sırada olmalı (yeni ses sona eklenir)
+const DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz";
+const CODES = ["aeroplane","bells","birds","crickets","crowd","dog_frequencies","fire","frequency_generator",
+  "heavy_rain","rain_drops","stream","thunder","traffic","waves","white_noise","wind",
+  "h.cloudspire_pass","h.emberwood","h.sunhaven_bay","h.nightcrown","h.lantern_library","h.hearthhollow",
+  "h.stormwatch_cliffs","h.pawmeadow","h.dawnmere","h.dreaming_tower","h.still_glade","h.mistwater_quay",
+  "h.slowtide_cove","h.cradle_moon","h.moonhollow","h.starwatch_hill"];
+
 const q = new URLSearchParams(location.search);
-const s = (q.get("s") || "").split(",").map(p => p.split(":"))
-  .filter(p => p.length === 2 && /^(h\.)?[a-z_]{1,40}$/.test(p[0]) && /^\d{1,3}$/.test(p[1])).slice(0, 24);
+let s = [];
+const c = (q.get("c") || "").toLowerCase();
+if (c && /^[0-9a-z]{2,48}$/.test(c)) {
+  // Kısa biçim: ses kodu + seviye (0–z → %0–100)
+  for (let i = 0; i + 1 < c.length; i += 2) {
+    const key = CODES[DIGITS.indexOf(c[i])];
+    const level = DIGITS.indexOf(c[i + 1]);
+    if (key && level >= 0) s.push([key, String(Math.round(Math.min(level / 35, 1) * 100))]);
+  }
+} else {
+  // Eski uzun biçim
+  s = (q.get("s") || "").split(",").map(p => p.split(":"))
+    .filter(p => p.length === 2 && /^(h\.)?[a-z_]{1,40}$/.test(p[0]) && /^\d{1,3}$/.test(p[1])).slice(0, 24);
+}
 
 
 if (!s.length) {
@@ -116,7 +136,15 @@ if (!s.length) {
   });
   // Uygulama yüklüyse Universal Link zaten uygulamayı açar; bu düğme yedek yol
   // Mix'le paylaşılan Apple Music bağlantısı (base64url); yalnızca music.apple.com kabul edilir
-  const params = { n: name, s: s.map(p => p.join(":")).join(",") };
+  const params = c ? { n: name, c: c } : { n: name, s: s.map(p => p.join(":")).join(",") };
+  // Kısa müzik kodu: p/a/s + katalog kimliği
+  const m = q.get("m");
+  const TYPES = { p: "playlist", a: "album", s: "song" };
+  if (m && /^[pas][A-Za-z0-9._-]{1,79}$/.test(m)) {
+    document.getElementById("musicLink").href = "https://music.apple.com/us/" + TYPES[m[0]] + "/lirien/" + m.slice(1);
+    document.getElementById("music").hidden = false;
+    params.m = m;
+  }
   const am = q.get("am");
   if (am && /^[A-Za-z0-9_-]{1,420}$/.test(am)) {
     try {
