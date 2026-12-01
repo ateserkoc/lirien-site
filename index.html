@@ -52,6 +52,8 @@
     background: var(--primary); color: #fff;
   }
   @media (prefers-color-scheme: dark) { .badge { color: #1B1230; } }
+  a.badge { text-decoration: none; }
+  a.badge:hover { opacity: .9; text-decoration: none; }
 
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; backdrop-filter: blur(10px); }
@@ -81,7 +83,7 @@
     <img class="icon" src="/assets/icon.png" alt="Lirien app icon" width="112" height="112">
     <h1>Your own small world of sound.</h1>
     <p class="lead">Mix rain, forest, waves and fire into calm soundscapes for sleep, focus and quiet evenings.</p>
-    <span class="badge">Coming soon to the App Store</span>
+    <a class="badge" href="https://apps.apple.com/app/id6822051902">Pre-order on the App Store</a>
     <p class="follow">Follow along on <a href="https://www.tiktok.com/@lirienapp">TikTok</a>, <a href="https://www.instagram.com/lirienapp/">Instagram</a> and <a href="https://www.youtube.com/@lirienapp">YouTube</a>.</p>
   </section>
 
