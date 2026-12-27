@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lirien: Soundscapes</title>
-<meta name="description" content="Lirien lets you build calm soundscapes from nature and ambient sounds, and play them together with your music from Apple Music.">
+<meta name="description" content="Lirien lets you build calm soundscapes from nature and ambient sounds, and play them together with your own music from Apple Music (Lirien Pro).">
 <meta property="og:title" content="Lirien: Soundscapes">
-<meta property="og:description" content="Your own small world of sound.">
+<meta property="og:description" content="Your music from Apple Music, inside your own small world of sound.">
 <meta property="og:image" content="https://lirien.online/assets/icon.png">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -59,7 +59,11 @@
   .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; backdrop-filter: blur(10px); }
   .feature h3 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
   .feature p { margin: 0; color: var(--muted); font-size: 16px; }
-  .music { text-align: center; color: var(--muted); margin: 28px 0 0; font-size: 16px; }
+  .music { text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 28px 22px; margin: 0 0 16px; }
+  .music h2 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); font-weight: 700; line-height: 1.2; }
+  .music p { max-width: 580px; margin: 0 auto; color: var(--muted); }
+  .music .note { margin-top: 8px; font-size: 15px; }
+  .extra { text-align: center; color: var(--muted); margin: 28px 0 0; font-size: 16px; }
 
   footer { margin-top: 64px; text-align: center; color: var(--muted); font-size: 15px; }
   footer a { color: var(--muted); margin: 0 10px; }
@@ -87,6 +91,12 @@
     <p class="follow">Follow along on <a href="https://www.tiktok.com/@lirienapp">TikTok</a>, <a href="https://www.instagram.com/lirienapp/">Instagram</a> and <a href="https://www.youtube.com/@lirienapp">YouTube</a>.</p>
   </section>
 
+  <section class="music">
+    <h2>Your music, inside a world of sound.</h2>
+    <p>Play your music from Apple Music together with rain, waves or a crackling fire. Keep your favorite songs on and set how loud each sound sits under them.</p>
+    <p class="note">Music needs Lirien Pro and an Apple Music subscription.</p>
+  </section>
+
   <section class="features">
     <div class="feature">
       <h3>Lirien presets</h3>
@@ -102,7 +112,7 @@
     </div>
   </section>
 
-  <p class="music">With Lirien Pro, each preset plays its own playlist from Apple Music, and your soundscapes come along in CarPlay.</p>
+  <p class="extra">With Lirien Pro, each preset can also play its own playlist, and your soundscapes come along in CarPlay.</p>
 
   <footer>
     <p class="social"><a href="https://www.tiktok.com/@lirienapp">TikTok</a><a href="https://www.instagram.com/lirienapp/">Instagram</a><a href="https://www.youtube.com/@lirienapp">YouTube</a></p>
